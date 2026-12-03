@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
+<base target="_blank">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ca đoàn Dominique Savio</title>
-<!-- Trang boc: chi de dien thoai luu ra man hinh co logo ca doan; noi dung that la web Apps Script nhung ben trong -->
+<!-- Trang boc: tu dong sinh tu Index.html bang dung_trang_boc.py, dung sua tay -->
 <link rel="icon" type="image/png" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
@@ -14,17 +15,171 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#000000">
 <style>
-  html, body { margin: 0; height: 100%; background: #000; }
-  body { padding-top: env(safe-area-inset-top); box-sizing: border-box; }
-  iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
-  .cho { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-         color: #d9853b; font: 15px -apple-system, system-ui, sans-serif; pointer-events: none; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:-apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;color:#1d2433}
+/* Mau ao le: mau ca trang (body) theo le tuan nay, moi the le tu mang mau rieng */
+.m-xanh{--hd:#2F7A4B;--hdink:#fff;--hdsub:rgba(255,255,255,.82);--tab:#fff;--acc:#2F7A4B;--accdk:#23603A;--vt:#2F7A4B;--btn:#E4F1E8;--btnink:#1F5733;--chip:rgba(255,255,255,.18);--chipink:#fff;--bg:#F3F6F4}
+.m-tim{--hd:#5B3A8C;--hdink:#fff;--hdsub:rgba(255,255,255,.82);--tab:#fff;--acc:#5B3A8C;--accdk:#4A2E74;--vt:#5B3A8C;--btn:#EEE7F6;--btnink:#4A2E74;--chip:rgba(255,255,255,.18);--chipink:#fff;--bg:#F5F3F8}
+.m-hong{--hd:#C2577F;--hdink:#fff;--hdsub:rgba(255,255,255,.85);--tab:#fff;--acc:#C2577F;--accdk:#9E3F63;--vt:#C2577F;--btn:#F8E6EE;--btnink:#8E3557;--chip:rgba(255,255,255,.2);--chipink:#fff;--bg:#FAF4F6}
+.m-do{--hd:#A3202F;--hdink:#fff;--hdsub:rgba(255,255,255,.82);--tab:#fff;--acc:#A3202F;--accdk:#8A1C2B;--vt:#A3202F;--btn:#F6E5E7;--btnink:#8A1C2B;--chip:rgba(255,255,255,.18);--chipink:#fff;--bg:#F7F3F3}
+.m-trang{--hd:#F3E7C9;--hdink:#5A4210;--hdsub:#8C7340;--tab:#C29A3A;--acc:#C29A3A;--accdk:#8A6A1F;--vt:#C29A3A;--btn:#F6EDD6;--btnink:#7A5A14;--chip:#fff;--chipink:#8A6A1F;--bg:#FBF7EE}
+.top{background:var(--hd);color:var(--hdink);padding:18px 16px 0;position:sticky;top:0;z-index:2}
+.top h1{margin:0;font-size:19px}.top p{margin:3px 0 10px;font-size:12.5px;color:var(--hdsub)}
+.mua{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.4px;padding:3px 8px;border-radius:999px;background:var(--chip);color:var(--chipink);margin-bottom:8px}
+.tabs{display:flex}.tabs button{flex:1;background:none;border:0;padding:10px 0;font:600 14px inherit;font-family:inherit;color:var(--hdsub);border-bottom:3px solid transparent;cursor:pointer}
+.tabs .on{color:var(--hdink);border-color:var(--tab)}
+.body{padding:14px;max-width:640px;margin:0 auto}
+.le{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-left:6px solid var(--acc)}
+.ngay{font-size:12px;color:var(--accdk);font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+.ten{font-size:16.5px;font-weight:700;margin:2px 0 1px}.chude{font-size:13px;color:#6b7385}
+.bai{border-top:1px solid #ece9e2;padding:9px 0}.bai:first-of-type{margin-top:8px}
+.r1{display:flex;align-items:baseline;gap:8px}
+.vt{font-size:11px;font-weight:700;color:#fff;background:var(--vt);border-radius:5px;padding:2px 0;min-width:34px;text-align:center;flex:none}
+.vt.trong{background:transparent}
+.tb{font-size:15px;font-weight:600}.ng{font-size:12px;color:#6b7385;margin-left:auto;white-space:nowrap;padding-left:6px}
+.btn{display:flex;gap:6px;margin:7px 0 0 42px;flex-wrap:wrap}
+.b{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:600;text-decoration:none}
+.b.off{background:#f0f1f4;color:#a9afbb}
+button.b{border:0;font-family:inherit;cursor:pointer}
+.ds{margin:8px 0 0 42px;background:var(--btn);border-radius:10px;padding:6px 8px}
+.hang{display:flex;align-items:flex-start;gap:8px;padding:4px 0;border-top:1px solid rgba(0,0,0,.05)}.hang:first-child{border-top:0}
+.tenbe{font-size:12px;font-weight:700;color:var(--btnink);width:62px;flex:none;padding-top:5px}
+.cacnut{display:flex;flex-wrap:wrap;gap:5px}.cacnut .b{background:#fff}
+.moi{font-size:10.5px;font-weight:700;color:#B26A00;background:#FFF1DA;border-radius:5px;padding:2px 6px;white-space:nowrap}
+.dem{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--accdk);background:var(--btn);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.the-moi .ds{margin-left:0}
+.le .chude + .btn,.le .chude + .chude{margin-top:2px}
+.moi.lau{color:#5d6b85;background:#E8EDF5}
+.moi.ky{color:#7a5c00;background:#FFE680}
+.nhom{font-size:13px;font-weight:700;color:#4a5060;margin:14px 2px 8px;text-transform:uppercase;letter-spacing:.3px}
+.hint{font-size:12px;color:#6b7385;margin:0 2px 10px}
+.them{border-top:1px solid #ece9e2;padding:9px 0 0;font-size:13px;color:#6b7385;cursor:pointer}
+.them b{color:var(--accdk)}
+.rong{color:#6b7385;font-size:14px;padding:8px 0 0}
+.bao{background:var(--btn);color:var(--btnink);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.45}
+.admin{background:#fff;border:1px dashed #c9ced8;border-radius:12px;padding:12px;font-size:13px}
+.admin li{margin:2px 0}
+.loi{padding:30px 16px;color:#8a1c2b}
 </style>
 </head>
-<body>
-<div class="cho" id="cho">Đang tải bài hát…</div>
-<iframe src="https://script.google.com/macros/s/AKfycbyFcaO41NQsyfZOGOJiy5im140PzI9Rpejcu4NMKKsIDwECDxNgeyx0xfuQdAMHRMoK/exec"
-        title="Ca đoàn Dominique Savio" allow="autoplay; fullscreen"
-        onload="document.getElementById('cho').remove()"></iframe>
+<body class="m-xanh">
+<div id="app"><div class="loi" style="color:#6b7385">Đang tải…</div></div>
+<script>
+var NGUON = 'https://script.google.com/macros/s/AKfycbyFcaO41NQsyfZOGOJiy5im140PzI9Rpejcu4NMKKsIDwECDxNgeyx0xfuQdAMHRMoK/exec';   // web Apps Script tra du lieu
+var KHOA = new URLSearchParams(location.search).get('admin') || '';   // chi co gia tri khi mo bang link quan ly dung khoa
+var ADMIN = !!KHOA;
+var MAU = {xanh:'Màu xanh · Mùa Thường niên', tim:'Màu tím', hong:'Màu hồng', do:'Màu đỏ', trang:'Màu trắng · Lễ trọng'};
+var D = null, TAB = 0;
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+var MO_BAI = {};   // bai dang mo danh sach ban tap
+function moBai(k){ MO_BAI[k] = !MO_BAI[k]; ve(); }
+
+function nut(f){
+  var ic = f.loai === 'yt' ? '▶' : f.loai === 'video' ? '🎬' : '🎧';
+  var mac = f.loai === 'yt' ? 'YouTube' : f.loai === 'video' ? 'Video' : 'Nghe';
+  return '<a class="b" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+ic+' '+esc(f.phan || mac)+'</a>';
+}
+// Ban tap gom theo be: moi be mot hang
+function dsBanTap(files){
+  var be = [], nhom = {};
+  files.forEach(function(f){ if(!nhom[f.be]){ nhom[f.be] = []; be.push(f.be); } nhom[f.be].push(f); });
+  return '<div class="ds">' + be.map(function(x){
+    return '<div class="hang"><span class="tenbe">'+esc(x)+'</span><span class="cacnut">'+nhom[x].map(nut).join('')+'</span></div>';
+  }).join('') + '</div>';
+}
+function dongBai(b, k){
+  var h = '<div class="bai"><div class="r1"><span class="vt'+(b.vt?'':' trong')+'">'+esc(b.vt)+'</span>'
+        + '<span class="tb">'+esc(b.ten)+'</span>'
+        + (b.ky?'<span class="moi ky">TẬP KỸ</span>':'') + (b.moi?'<span class="moi">BÀI MỚI</span>':'') + (b.lau?'<span class="moi lau">LÂU CHƯA HÁT</span>':'')
+        + (b.ghi?'<span class="ng">'+esc(b.ghi)+'</span>':'')+'</div><div class="btn">';
+  return h + banTap(b.files, k) + '</div>';
+}
+// Nut "Ban tap" gap/mo (dung chung cho dong bai va the Bai moi); da mo san the <div class="btn">
+function banTap(files, k){
+  if (!files.length) return '<span class="b off">🎧 Chưa có bản tập</span></div>';
+  var soBe = {}; files.forEach(function(f){ soBe[f.be] = 1; });
+  // Viet tat ten be: Soprano 2 -> S2, Baritone -> Bar
+  var tat = function(x){ return x.replace(/^Soprano\s*/,'S').replace(/^Alto\s*/,'A').replace(/^Tenor\s*/,'T').replace(/^Baritone\s*/,'Bar').replace(/^Bass\s*/,'B'); };
+  var tom = Object.keys(soBe).map(tat).join(' · ');
+  var h = '<button class="b mo" onclick="moBai(\''+k+'\')">🎧 Bản tập · '+esc(tom)+' '+(MO_BAI[k]?'▴':'▾')+'</button></div>';
+  return MO_BAI[k] ? h + dsBanTap(files) : h;
+}
+function conBao(ngay){
+  var n = Math.round((ngay - D.homNay) / 86400000);
+  if (n <= 0) return 'hôm nay';
+  if (n < 14) return 'còn ' + n + ' ngày';
+  return 'còn ' + Math.floor(n / 7) + ' tuần';
+}
+function theMoi(x, i){
+  var dau = x.lan[0];
+  var h = '<div class="le the-moi m-'+dau.mau+'"><div class="r1"><span class="tb">'+esc(x.ten)+'</span>'
+        + (x.moi?'<span class="moi">BÀI MỚI</span>':'') + (x.lau?'<span class="moi lau">LÂU CHƯA HÁT</span>':'')
+        + '<span class="dem">'+conBao(dau.ngay)+'</span></div>'
+        + (x.lanCuoi ? '<div class="chude">Lần cuối hát: '+esc(x.lanCuoi)+'</div>' : '')
+        + '<div class="chude">Hát: '+esc(dau.thu)+' '+esc(dau.ngayTxt.slice(0,5))+' · '+esc(dau.le)+(dau.vt?' · '+esc(dau.vt):'')+'</div>';
+  if (x.lan.length > 1) h += '<div class="chude">Hát tiếp: '+x.lan.slice(1).map(function(l){return esc(l.ngayTxt.slice(0,5))+(l.vt?' ('+esc(l.vt)+')':'');}).join(', ')+'</div>';
+  return h + '<div class="btn" style="margin-left:0">' + banTap(x.files, '2-'+i) + '</div>';
+}
+function theLe(l, gon, idx){
+  var h = '<div class="le m-'+l.mau+'"><div class="ngay">'+esc(l.thu)+' '+esc(l.ngayTxt)+'</div>'
+        + '<div class="ten">'+esc(l.ten)+'</div>'+(l.chuDe?'<div class="chude">'+esc(l.chuDe)+'</div>':'');
+  if (!l.bai.length) return h + '<div class="rong">Chưa xếp bài.</div></div>';
+  var can = function(b){ return b.ky || b.moi || b.lau || b.files.length; };
+  var hien = gon ? l.bai.filter(can) : l.bai;
+  var an = gon ? l.bai.filter(function(b){return !can(b);}) : [];
+  h += hien.map(function(b){ return dongBai(b, TAB+'-'+idx+'-'+l.bai.indexOf(b)); }).join('');
+  if (an.length) h += '<div class="them" onclick="moRong('+idx+')"><b>+'+an.length+'</b> &nbsp;'+an.map(function(b){return esc(b.vt||'·');}).join(' · ')+' — bấm để xem</div>';
+  return h + '</div>';
+}
+var MO = {};
+function moRong(i){ MO[i] = 1; ve(); }
+
+function ve(){
+  if (!D) return;
+  var dau = D.tuanNay[0] || D.sapToi[0];
+  document.body.className = 'm-' + (dau ? dau.mau : 'xanh');
+  var h = '<div class="top"><span class="mua">'+(dau?MAU[dau.mau]:'')+'</span><h1>Ca đoàn Dominique Savio</h1>'
+        + '<p>Cập nhật '+esc(D.capNhat)+' từ chương trình lễ</p>'
+        + '<div class="tabs"><button class="'+(TAB==0?'on':'')+'" onclick="TAB=0;ve()">Tuần này</button>'
+        + '<button class="'+(TAB==1?'on':'')+'" onclick="TAB=1;ve()">Sắp tới</button>'
+        + '<button class="'+(TAB==2?'on':'')+'" onclick="TAB=2;ve()">Bài cần tập kỹ'+(D.baiKy.length?' ('+D.baiKy.length+')':'')+'</button></div></div><div class="body">';
+  if (TAB == 0) {
+    // Tuan nay khong co le (vd cac le deu la CD Alix) thi bao truoc, roi bay le gan nhat
+    var t0 = D.tuanNay[0];
+    if (t0 && t0.ngay - D.homNay >= 7 * 86400000)
+      h += '<div class="bao">Tuần này ca đoàn không hát lễ.<br>Lễ gần nhất là <b>'+esc(t0.thu)+' '+esc(t0.ngayTxt.slice(0,5))+'</b> ('+conBao(t0.ngay)+'):</div>';
+    h += D.tuanNay.length ? D.tuanNay.map(function(l,i){return theLe(l,false,i);}).join('') : '<div class="rong">Chưa có lễ nào trong tuần này.</div>';
+  } else if (TAB == 2) {
+    // Danh sach do nguoi quan ly to vang trong chuong trinh le; qua ngay hat thi tu roi khoi danh sach
+    h += '<div class="hint">Các bài cần tập kỹ cho những lễ sắp tới · xếp theo ngày hát</div>';
+    h += D.baiKy.length ? D.baiKy.map(theMoi).join('') : '<div class="rong">Hiện chưa có bài nào cần tập kỹ.</div>';
+  } else {
+    h += '<div class="hint">'+D.sapToi.length+' lễ tới · <span class="moi">BÀI MỚI</span> = ca đoàn chưa hát lần nào</div>';
+    h += D.sapToi.length ? D.sapToi.map(function(l,i){return theLe(l,!MO[i],i);}).join('') : '<div class="rong">Chưa có lễ nào được xếp.</div>';
+  }
+  if (ADMIN && D.chuaCo.length) {
+    h += '<div class="admin"><b>Bài chưa có thư mục bản tập</b> (tạo thư mục đúng tên, hoặc đổi tên thư mục cho khớp):<ul>'
+       + D.chuaCo.map(function(x){return '<li>'+esc(x)+'</li>';}).join('') + '</ul></div>';
+  }
+  document.getElementById('app').innerHTML = h + '</div>';
+}
+
+function nhan(d){ D = d; ve(); }
+function loi(e){ document.getElementById('app').innerHTML = '<div class="loi">Không tải được dữ liệu: '+esc(e && e.message || e)+'</div>'; }
+
+if (window.google && google.script && google.script.run) google.script.run.withSuccessHandler(nhan).withFailureHandler(loi).getData(KHOA);
+else if (window.NGUON) {   // trang boc GitHub Pages: tu lay du lieu, khong gui kem tai khoan Google
+  var lay = function (lan) {   // loi mang thoang qua thi thu lai toi da 2 lan
+    fetch(NGUON + '?json=1' + (KHOA ? '&admin=' + encodeURIComponent(KHOA) : ''), { credentials: 'omit', cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(nhan)
+      .catch(function (e) { if (lan < 2) setTimeout(function () { lay(lan + 1); }, 1500 * (lan + 1)); else loi(e); });
+  };
+  lay(0);
+}
+else if (window.__DATA) nhan(window.__DATA);   // xem thu tren may
+</script>
 </body>
 </html>
